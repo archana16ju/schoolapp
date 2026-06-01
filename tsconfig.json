@@ -2,6 +2,7 @@
   "compilerOptions": {
     "baseUrl": ".",
     "ignoreDeprecations": "6.0",
+    "noUncheckedSideEffectImports": false,
     "lib": [
       "DOM",
       "DOM.Iterable",
@@ -41,6 +42,7 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "tests"
   ]
 }

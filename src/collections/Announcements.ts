@@ -8,6 +8,9 @@ export const Announcements: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
   },
+  access: {
+    read: () => true,   
+  },
 
   fields: [
     {

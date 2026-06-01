@@ -69,6 +69,16 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    attendance: Attendance;
+    fees: Fee;
+    homework: Homework;
+    'study-materials': StudyMaterial;
+    tuition: Tuition;
+    timetable: Timetable;
+    announcements: Announcement;
+    syllabus: Syllabus;
+    exam: Exam;
+    messages: Message;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,6 +88,16 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    attendance: AttendanceSelect<false> | AttendanceSelect<true>;
+    fees: FeesSelect<false> | FeesSelect<true>;
+    homework: HomeworkSelect<false> | HomeworkSelect<true>;
+    'study-materials': StudyMaterialsSelect<false> | StudyMaterialsSelect<true>;
+    tuition: TuitionSelect<false> | TuitionSelect<true>;
+    timetable: TimetableSelect<false> | TimetableSelect<true>;
+    announcements: AnnouncementsSelect<false> | AnnouncementsSelect<true>;
+    syllabus: SyllabusSelect<false> | SyllabusSelect<true>;
+    exam: ExamSelect<false> | ExamSelect<true>;
+    messages: MessagesSelect<false> | MessagesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -123,6 +143,11 @@ export interface UserAuthOperations {
  */
 export interface User {
   id: string;
+  name: string;
+  role: 'office' | 'teacher' | 'parent' | 'student';
+  phone?: string | null;
+  profilePhoto?: (string | null) | Media;
+  isActive?: boolean | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -163,6 +188,198 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "attendance".
+ */
+export interface Attendance {
+  id: string;
+  className: string;
+  section?: string | null;
+  student: string | User;
+  rollNumber?: string | null;
+  date: string;
+  status: 'present' | 'absent' | 'late' | 'half-day';
+  remarks?: string | null;
+  markedBy: string | User;
+  attendanceType?: ('daily' | 'period') | null;
+  period?: number | null;
+  subject?: string | null;
+  checkInTime?: string | null;
+  checkOutTime?: string | null;
+  parentNotified?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "fees".
+ */
+export interface Fee {
+  id: string;
+  student: string | User;
+  className: string;
+  section?: string | null;
+  feeType:
+    | 'academic'
+    | 'transport'
+    | 'exam'
+    | 'tuition'
+    | 'registration'
+    | 'term'
+    | 'book'
+    | 'lab'
+    | 'library '
+    | 'sports'
+    | 'maintenance '
+    | 'cultural'
+    | 'fine and penalty '
+    | 'annual medical';
+  totalAmount: number;
+  paidAmount?: number | null;
+  dueAmount?: number | null;
+  paymentStatus?: ('paid' | 'pending' | 'partial') | null;
+  receiptNumber: string;
+  paymentDate?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homework".
+ */
+export interface Homework {
+  id: string;
+  title: string;
+  subject: string;
+  className: string;
+  section?: string | null;
+  description: string;
+  dueDate: string;
+  attachments?: (string | null) | Media;
+  createdBy: string | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "study-materials".
+ */
+export interface StudyMaterial {
+  id: string;
+  title: string;
+  subject: string;
+  className: string;
+  section?: string | null;
+  description?: string | null;
+  file: string | Media;
+  uploadedBy?: (string | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tuition".
+ */
+export interface Tuition {
+  id: string;
+  title: string;
+  subject: string;
+  teacher?: (string | null) | User;
+  className?: string | null;
+  scheduleDate?: string | null;
+  startTime?: string | null;
+  endTime?: string | null;
+  meetingLink?: string | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "timetable".
+ */
+export interface Timetable {
+  id: string;
+  className: string;
+  section?: string | null;
+  day: 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday';
+  period: number;
+  subject: string;
+  teacher?: (string | null) | User;
+  startTime?: string | null;
+  endTime?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "announcements".
+ */
+export interface Announcement {
+  id: string;
+  title: string;
+  message: string;
+  audience?: ('Teachers' | 'Students' | 'Parents' | 'Office')[] | null;
+  attachment?: (string | null) | Media;
+  publishedBy?: (string | null) | User;
+  publishDate?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "syllabus".
+ */
+export interface Syllabus {
+  id: string;
+  subject: string;
+  className: string;
+  chapters?:
+    | {
+        chapterTitle?: string | null;
+        description?: string | null;
+        materials?: (string | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  uploadedBy?: (string | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "exam".
+ */
+export interface Exam {
+  id: string;
+  examName: string;
+  examType?: ('Online' | 'Offline') | null;
+  subject?: string | null;
+  className?: string | null;
+  examDate?: string | null;
+  startTime?: string | null;
+  duration?: string | null;
+  totalMarks?: number | null;
+  instructions?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "messages".
+ */
+export interface Message {
+  id: string;
+  sender: string | User;
+  receiver: string | User;
+  message: string;
+  attachment?: (string | null) | Media;
+  isSeen?: boolean | null;
+  sentAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -192,6 +409,46 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: string | Media;
+      } | null)
+    | ({
+        relationTo: 'attendance';
+        value: string | Attendance;
+      } | null)
+    | ({
+        relationTo: 'fees';
+        value: string | Fee;
+      } | null)
+    | ({
+        relationTo: 'homework';
+        value: string | Homework;
+      } | null)
+    | ({
+        relationTo: 'study-materials';
+        value: string | StudyMaterial;
+      } | null)
+    | ({
+        relationTo: 'tuition';
+        value: string | Tuition;
+      } | null)
+    | ({
+        relationTo: 'timetable';
+        value: string | Timetable;
+      } | null)
+    | ({
+        relationTo: 'announcements';
+        value: string | Announcement;
+      } | null)
+    | ({
+        relationTo: 'syllabus';
+        value: string | Syllabus;
+      } | null)
+    | ({
+        relationTo: 'exam';
+        value: string | Exam;
+      } | null)
+    | ({
+        relationTo: 'messages';
+        value: string | Message;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -240,6 +497,11 @@ export interface PayloadMigration {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
+  phone?: T;
+  profilePhoto?: T;
+  isActive?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -274,6 +536,174 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "attendance_select".
+ */
+export interface AttendanceSelect<T extends boolean = true> {
+  className?: T;
+  section?: T;
+  student?: T;
+  rollNumber?: T;
+  date?: T;
+  status?: T;
+  remarks?: T;
+  markedBy?: T;
+  attendanceType?: T;
+  period?: T;
+  subject?: T;
+  checkInTime?: T;
+  checkOutTime?: T;
+  parentNotified?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "fees_select".
+ */
+export interface FeesSelect<T extends boolean = true> {
+  student?: T;
+  className?: T;
+  section?: T;
+  feeType?: T;
+  totalAmount?: T;
+  paidAmount?: T;
+  dueAmount?: T;
+  paymentStatus?: T;
+  receiptNumber?: T;
+  paymentDate?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homework_select".
+ */
+export interface HomeworkSelect<T extends boolean = true> {
+  title?: T;
+  subject?: T;
+  className?: T;
+  section?: T;
+  description?: T;
+  dueDate?: T;
+  attachments?: T;
+  createdBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "study-materials_select".
+ */
+export interface StudyMaterialsSelect<T extends boolean = true> {
+  title?: T;
+  subject?: T;
+  className?: T;
+  section?: T;
+  description?: T;
+  file?: T;
+  uploadedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tuition_select".
+ */
+export interface TuitionSelect<T extends boolean = true> {
+  title?: T;
+  subject?: T;
+  teacher?: T;
+  className?: T;
+  scheduleDate?: T;
+  startTime?: T;
+  endTime?: T;
+  meetingLink?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "timetable_select".
+ */
+export interface TimetableSelect<T extends boolean = true> {
+  className?: T;
+  section?: T;
+  day?: T;
+  period?: T;
+  subject?: T;
+  teacher?: T;
+  startTime?: T;
+  endTime?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "announcements_select".
+ */
+export interface AnnouncementsSelect<T extends boolean = true> {
+  title?: T;
+  message?: T;
+  audience?: T;
+  attachment?: T;
+  publishedBy?: T;
+  publishDate?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "syllabus_select".
+ */
+export interface SyllabusSelect<T extends boolean = true> {
+  subject?: T;
+  className?: T;
+  chapters?:
+    | T
+    | {
+        chapterTitle?: T;
+        description?: T;
+        materials?: T;
+        id?: T;
+      };
+  uploadedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "exam_select".
+ */
+export interface ExamSelect<T extends boolean = true> {
+  examName?: T;
+  examType?: T;
+  subject?: T;
+  className?: T;
+  examDate?: T;
+  startTime?: T;
+  duration?: T;
+  totalMarks?: T;
+  instructions?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "messages_select".
+ */
+export interface MessagesSelect<T extends boolean = true> {
+  sender?: T;
+  receiver?: T;
+  message?: T;
+  attachment?: T;
+  isSeen?: T;
+  sentAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
